@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rukiya Design — Каталог штор</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config: custom green
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rukiya: {
+              50: '#f3fbf6',
+              100: '#e6f7ec',
+              200: '#c1efd3',
+              300: '#9be6ba',
+              400: '#56d284',
+              500: '#23b864',
+              600: '#1f9b54',
+              700: '#1a7f43',
+              800: '#136032',
+              900: '#0b3e1f'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* small extra styles */
+    .logo-tile {
+      background: linear-gradient(90deg, rgba(35,184,100,0.08), rgba(35,184,100,0.02));
+      backdrop-filter: blur(2px);
+    }
+    .photo-card:hover img { transform: scale(1.06); }
+  </style>
+</head>
+<body class="bg-white text-gray-800 antialiased leading-relaxed">
+  <!-- Header / Logo bar -->
+  <header class="w-full logo-tile sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-6 flex items-center justify-between">
+      <!-- Logo: occupies full top line visually by being large -->
+      <div class="flex items-center gap-4">
+        <div class="flex-none w-14 h-14 rounded-lg flex items-center justify-center bg-white shadow-sm">
+          <!-- simple curtain icon -->
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <path d="M3 3v18" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M21 3v18" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M3 7c4 1.5 8 1.5 12 0" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M3 12c4 1.5 8 1.5 12 0" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-rukiya-600">Rukiya <span class="text-gray-700">Design</span></h1>
+          <p class="text-sm text-gray-600">Каталог штор • Тюль • Дизайны • Аксессуары</p>
+        </div>
+      </div>
+
+      <!-- Socials (small) -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#whatsapp" class="group flex items-center gap-2 px-3 py-2 rounded-md hover:bg-gray-50">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M20.5 3.5L3.5 20.5l.9-3.9A8.5 8.5 0 1016.4 4.1l3.9-.6z" stroke="#059669" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="text-sm text-gray-700">WhatsApp</span>
+        </a>
+        <a href="#instagram" class="group flex items-center gap-2 px-3 py-2 rounded-md hover:bg-gray-50">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#D6516E" stroke-width="1.2"/><circle cx="12" cy="12" r="3" stroke="#D6516E" stroke-width="1.2"/></svg>
+          <span class="text-sm text-gray-700">Instagram</span>
+        </a>
+        <a href="#tiktok" class="group flex items-center gap-2 px-3 py-2 rounded-md hover:bg-gray-50">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M9 8v8a4 4 0 104 4V8h3" stroke="#000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="text-sm text-gray-700">TikTok</span>
+        </a>
+      </div>
+
+      <!-- Mobile socials icon -->
+      <div class="md:hidden flex items-center gap-2">
+        <button id="open-menu" class="p-2 rounded-md hover:bg-gray-100">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="#064e3b" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-10">
+    <section class="mb-8">
+      <h2 class="text-2xl font-bold mb-2">Категории</h2>
+      <p class="text-gray-600">Выбери раздел и просматривай наши коллекции. Нажми на фото чтобы увеличить.</p>
+    </section>
+
+    <!-- Category navigation -->
+    <nav class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+      <button class="category-btn rounded-lg p-5 text-left bg-white shadow-sm hover:shadow-md transition" data-cat="shtory">
+        <h3 class="text-lg font-semibold">Шторы</h3>
+        <p class="text-sm text-gray-500 mt-1">Классика, плотные ткани</p>
+      </button>
+      <button class="category-btn rounded-lg p-5 text-left bg-white shadow-sm hover:shadow-md transition" data-cat="tyul">
+        <h3 class="text-lg font-semibold">Тюль</h3>
+        <p class="text-sm text-gray-500 mt-1">Лёгкие прозрачные ткани</p>
+      </button>
+      <button class="category-btn rounded-lg p-5 text-left bg-white shadow-sm hover:shadow-md transition" data-cat="dizainy">
+        <h3 class="text-lg font-semibold">Дизайны</h3>
+        <p class="text-sm text-gray-500 mt-1">Идеи и нестандартные решения</p>
+      </button>
+      <button class="category-btn rounded-lg p-5 text-left bg-white shadow-sm hover:shadow-md transition" data-cat="aksessuary">
+        <h3 class="text-lg font-semibold">Аксессуары</h3>
+        <p class="text-sm text-gray-500 mt-1">Крючки, держатели, люверсы</p>
+      </button>
+    </nav>
+
+    <!-- Gallery area -->
+    <section id="gallery-section">
+      <div id="gallery-title" class="mb-6">
+        <h3 class="text-xl font-bold">Шторы</h3>
+      </div>
+
+      <div id="gallery" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <!-- Images are injected by JS -->
+      </div>
+
+      <div class="mt-8 text-center">
+        <button id="load-more" class="px-6 py-3 bg-rukiya-500 text-white rounded-md shadow hover:scale-[1.02] transition-transform">Показать ещё</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating social quick links -->
+  <div class="fixed right-4 bottom-6 flex flex-col gap-3 z-50">
+    <a id="wa-link" href="#" class="flex items-center gap-3 bg-white shadow-lg rounded-full px-3 py-2 hover:scale-105 transition-transform">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M20.5 3.5L3.5 20.5l.9-3.9A8.5 8.5 0 1016.4 4.1l3.9-.6z" stroke="#059669" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="text-sm">WhatsApp</span>
+    </a>
+    <a id="ig-link" href="#" class="flex items-center gap-3 bg-white shadow-lg rounded-full px-3 py-2 hover:scale-105 transition-transform">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#D6516E" stroke-width="1.2"/><circle cx="12" cy="12" r="3" stroke="#D6516E" stroke-width="1.2"/></svg>
+      <span class="text-sm">Instagram</span>
+    </a>
+    <a id="tt-link" href="#" class="flex items-center gap-3 bg-white shadow-lg rounded-full px-3 py-2 hover:scale-105 transition-transform">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M9 8v8a4 4 0 104 4V8h3" stroke="#000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="text-sm">TikTok</span>
+    </a>
+  </div>
+
+  <!-- Image Modal -->
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center bg-black bg-opacity-60 z-50">
+    <div class="max-w-4xl w-full mx-4">
+      <button id="close-modal" class="text-white text-lg mb-3 float-right">✕</button>
+      <div class="bg-white rounded-lg overflow-hidden shadow-lg p-4">
+        <img id="modal-img" src="" alt="" class="w-full h-auto object-contain rounded" />
+        <p id="modal-caption" class="mt-2 text-sm text-gray-600"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-16 bg-gray-50 py-8">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-gray-600">© <span id="year"></span> Rukiya Design — Все права защищены</p>
+      <div class="flex items-center gap-3">
+        <a id="wa-footer" href="#" class="text-sm px-3 py-2 bg-white rounded shadow-sm">WhatsApp</a>
+        <a id="ig-footer" href="#" class="text-sm px-3 py-2 bg-white rounded shadow-sm">Instagram</a>
+        <a id="tt-footer" href="#" class="text-sm px-3 py-2 bg-white rounded shadow-sm">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Basic data and gallery generator
+    const categories = {
+      shtory: { title: 'Шторы', seed: 'shtory' },
+      tyul: { title: 'Тюль', seed: 'tyul' },
+      dizainy: { title: 'Дизайны', seed: 'dizainy' },
+      aksessuary: { title: 'Аксессуары', seed: 'aksess' }
+    };
+
+    const galleryEl = document.getElementById('gallery');
+    const titleEl = document.getElementById('gallery-title');
+    const gallerySectionTitle = document.querySelector('#gallery-title h3');
+    let activeCat = 'shtory';
+    let perPage = 12; // show 12 and allow load more
+    const totalPerCat = 24; // >=20 as requested
+
+    function makeImageURL(seed, idx) {
+      // using picsum with seed to get different pics; size moderate
+      return `https://picsum.photos/seed/${encodeURIComponent(seed + '-' + idx)}/1200/900`;
+    }
+
+    function renderGallery(cat, page = 1) {
+      galleryEl.innerHTML = '';
+      const start = 1;
+      const end = Math.min(page * perPage, totalPerCat);
+      gallerySectionTitle.textContent = categories[cat].title;
+      for (let i = start; i <= end; i++) {
+        const card = document.createElement('div');
+        card.className = 'photo-card bg-white rounded-lg overflow-hidden shadow-sm transform transition hover:shadow-md';
+        const img = document.createElement('img');
+        img.src = makeImageURL(categories[cat].seed, i);
+        img.alt = `${categories[cat].title} ${i}`;
+        img.loading = 'lazy';
+        img.className = 'w-full h-48 object-cover transition-transform duration-300';
+        img.style.willChange = 'transform';
+        const caption = document.createElement('div');
+        caption.className = 'p-3';
+        caption.innerHTML = `<div class="text-sm font-medium">${categories[cat].title} #${i}</div><div class="text-xs text-gray-500">Описание или материал</div>`;
+        card.appendChild(img);
+        card.appendChild(caption);
+        card.addEventListener('click', () => openModal(img.src, img.alt));
+        galleryEl.appendChild(card);
+      }
+      // hide load more if all shown
+      document.getElementById('load-more').style.display = (end >= totalPerCat) ? 'none' : 'inline-block';
+    }
+
+    // Keep track of pages for each cat
+    const pages = { shtory:1, tyul:1, dizainy:1, aksessuary:1 };
+
+    // initial render
+    renderGallery(activeCat, pages[activeCat]);
+
+    // category buttons
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        activeCat = cat;
+        renderGallery(cat, pages[cat]);
+        window.scrollTo({ top: 140, behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('load-more').addEventListener('click', () => {
+      pages[activeCat]++;
+      renderGallery(activeCat, pages[activeCat]);
+    });
+
+    // Modal
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalCaption = document.getElementById('modal-caption');
+    document.getElementById('close-modal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    function openModal(src, caption) {
+      modalImg.src = src;
+      modalCaption.textContent = caption;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeModal() {
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+      modalImg.src = '';
+    }
+
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Social links placeholders - replace with your real links
+    const wa = 'https://wa.me/your-number';
+    const ig = 'https://instagram.com/yourprofile';
+    const tt = 'https://www.tiktok.com/@yourprofile';
+    ['wa-link','wa-footer'].forEach(id => document.getElementById(id).href = wa);
+    ['ig-link','ig-footer'].forEach(id => document.getElementById(id).href = ig);
+    ['tt-link','tt-footer'].forEach(id => document.getElementById(id).href = tt);
+
+    // Mobile menu (quick open)
+    document.getElementById('open-menu').addEventListener('click', () => {
+      alert('Откройте соцсети: WhatsApp / Instagram / TikTok — ссылки в правом нижнем углу.');
+    });
+  </script>
+</body>
+</html>
